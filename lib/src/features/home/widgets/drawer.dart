@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:vendas_app/src/features/settings/settings_viewmodel.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final settingsViewModel = context.watch<SettingsViewModel>();
+
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          DrawerHeader(
+          const DrawerHeader(
             decoration: BoxDecoration(color: Colors.blue),
             child: Text(
               'Vendas App',
@@ -17,33 +21,44 @@ class CustomDrawer extends StatelessWidget {
             ),
           ),
           ListTile(
-            title: Text('Home'),
+            title: const Text('Home'),
             onTap: () {
               Navigator.pop(context);
             },
           ),
           ListTile(
-            title: Text('Clientes'),
+            title: const Text('Clientes'),
             onTap: () {
               Navigator.pushNamed(context, '/clients');
             },
           ),
           ListTile(
-            title: Text('Produtos'),
+            title: const Text('Produtos'),
             onTap: () {
               Navigator.pushNamed(context, '/products');
             },
           ),
           ListTile(
-            title: Text('Categorias'),
+            title: const Text('Categorias'),
             onTap: () {
               Navigator.pushNamed(context, '/categories');
             },
           ),
           ListTile(
-            title: Text('Pedidos'),
+            title: const Text('Pedidos'),
             onTap: () {
               Navigator.pushNamed(context, '/orders');
+            },
+          ),
+          const Divider(),
+          SwitchListTile(
+            secondary: Icon(
+              settingsViewModel.isDarkMode ? Icons.dark_mode : Icons.light_mode,
+            ),
+            title: const Text('Modo escuro'),
+            value: settingsViewModel.isDarkMode,
+            onChanged: (value) {
+              settingsViewModel.setDarkMode(value);
             },
           ),
         ],
